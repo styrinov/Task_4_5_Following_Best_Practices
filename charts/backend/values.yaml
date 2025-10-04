@@ -1,4 +1,4 @@
-replicaCount: 1
+replicaCount: 2
 
 image:
   repository: sergey1981/go-server
@@ -31,10 +31,10 @@ nodeSelector: {}
 tolerations: []
 resources:
   requests:
-    cpu: 250m
+    cpu: 150m
     memory: 256Mi
   limits:
-    cpu: 500m
+    cpu: 300m
     memory: 512Mi
 
 readinessProbe:
@@ -48,19 +48,23 @@ livenessProbe:
   httpGet:
     path: /api/task
     port: 8080
-  initialDelaySeconds: 10
+  initialDelaySeconds: 15
   periodSeconds: 20
+  failureThreshold: 3
 
 affinity:
   podAntiAffinity:
-    requiredDuringSchedulingIgnoredDuringExecution:
-      - labelSelector:
-          matchExpressions:
-            - key: app
-              operator: In
-              values:
-                - todo-backend-backend
-        topologyKey: "kubernetes.io/hostname"
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - todo-backend
+          topologyKey: "kubernetes.io/hostname"
+
 
 # HPA defaults
 hpa:

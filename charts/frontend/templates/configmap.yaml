@@ -17,8 +17,7 @@ data:
 
         # Strip /api prefix and forward to backend
         location /api/ {
-            rewrite ^/api/(.*)$ /$1 break;
-            proxy_pass http://{{ .Values.backend.serviceName }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.backend.servicePort }};
+            proxy_pass http://{{ .Values.backend.serviceName }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.backend.servicePort }}/;
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection 'upgrade';

@@ -500,3 +500,4 @@ $ history
   530  kubectl get pods -n todo-app
   531  kubectl get pods -n todo-app
   532  history
+  helm upgrade --install todo-mongodb bitnami/mongodb   --namespace todo-app   -f charts/mongodb-values.yaml

@@ -17,12 +17,25 @@ persistence:
   storageClass: "local-path"
   size: 5Gi
 resources:
-  limits:
-    cpu: 600m
-    memory: 1Gi
   requests:
-    cpu: 500m
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 400m
     memory: 512Mi
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+            - key: app.kubernetes.io/name
+              operator: In
+              values:
+                - mongodb
+        topologyKey: "kubernetes.io/hostname"
+nodeSelector:
+  kubernetes.io/hostname: sergio-vm        
+
 # for local development set
 # nodeSelector: {}
 # tolerations: []

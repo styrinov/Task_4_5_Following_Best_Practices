@@ -46,3 +46,7 @@ spec:
 {{ toYaml .Values.livenessProbe | nindent 12 }}
           resources:
 {{ toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
